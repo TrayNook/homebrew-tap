@@ -1,79 +1,65 @@
 # TrayNook Homebrew tap
 
-Prepared for `TrayNook/homebrew-tap`. The first stable TrayNook release will
-create the cask automatically from its verified app ZIP and SHA-256 checksum.
-Public releases default to free ad-hoc signing; notarization is optional. This is
-an owner-maintained custom tap, separate from the official Homebrew Cask repository.
+Install [TrayNook](https://github.com/TrayNook/traynook) from its
+maintainer-run Homebrew tap. The universal app runs on Apple silicon and Intel Macs.
 
 ## Install
 
-After the first stable release is published, run
-
 ```sh
-brew tap traynook/tap
-brew install traynook
+brew install --cask traynook/tap/traynook
 ```
 
 If macOS blocks opening an ad-hoc build, use **System Settings → Privacy &
-Security → Open Anyway** after trying to open it; see
+Security → Open Anyway** after trying to open it. See
 [Apple's instructions](https://support.apple.com/en-us/102445). Updates may require
 Accessibility approval again.
 
 TrayNook targets stable macOS majors receiving current Apple security updates.
-Its technical minimum is macOS 13.0; older installations have no compatibility
-guarantee. Release notes list exact tested environments.
+The minimum is macOS 13.0. See the [release notes](https://github.com/TrayNook/traynook/releases/latest) for tested environments.
 
 ## Update
 
 ```sh
 brew update
-brew upgrade --greedy traynook
+brew upgrade --cask --greedy traynook
 ```
 
-The app also offers **Check for Updates…** in General and the tray context menu.
-Automatic checks default on; automatic downloads default off. Only an explicit
-**Install & Relaunch** starts installation. You can keep using Homebrew upgrades.
+TrayNook can also download signed updates and install them when you quit.
+Manage automatic updates in **Settings → General → Updates**.
 
 ## Uninstall
 
 Turn off **Launch at Login** in TrayNook Settings and quit TrayNook before running
 
 ```sh
-brew uninstall traynook
+brew uninstall --cask traynook
 ```
 
 To also erase saved layout and preferences, use
 
 ```sh
-brew uninstall --zap traynook
+brew uninstall --cask --zap traynook
 ```
 
 The optional cleanup removes the saved layout and preferences belonging to
 `io.github.mahenzon.TrayNook`. It currently leaves downloaded update caches in
 `~/Library/Caches/io.github.mahenzon.TrayNook/Updates`.
 
-## Maintenance
+## Install a specific version
 
-The source repository's Homebrew workflow generates `Casks/traynook.rb` for the
-latest stable release and preserves every stable version as
-`Casks/traynook@VERSION.rb`, following
-[BroGlow's tap](https://github.com/BroGlow/homebrew-tap). App ZIPs and checksums
-remain attached to their versioned releases in the source repository; the tap
-stores installation definitions and their Git history.
+The [release workflow](https://github.com/TrayNook/traynook/actions/workflows/homebrew-tap.yaml)
+keeps the default cask on the newest stable release and adds a
+[versioned cask](Casks/) for each published version. Older casks use their
+original GitHub release ZIPs and checksums.
 
-To switch to a historical version, quit TrayNook, uninstall the currently
-installed cask without `--zap`, and install the desired version, for example:
+All versions install `TrayNook.app`. To switch from the default cask to 1.1.0,
+quit TrayNook and run the following commands. Uninstalling without `--zap`
+preserves your layout and preferences.
 
 ```sh
-brew uninstall traynook
-brew install traynook@1.0.0
+brew uninstall --cask traynook
+brew install --cask traynook/tap/traynook@1.1.0
 ```
 
-Only one version can be installed at a time because every cask installs
-`TrayNook.app`. To stay on an older version, turn off **Check automatically**
-and **Automatically download updates** in TrayNook. Saved layout and preferences
-are retained when uninstalling without `--zap`.
-
-The first stable release creates the first versioned cask. Changes to generation
-belong in the
-[TrayNook source repository](https://github.com/TrayNook/traynook).
+To stay on that version, turn off **Check for updates automatically** and
+**Automatically download and install updates** in **Settings → General → Updates**.
